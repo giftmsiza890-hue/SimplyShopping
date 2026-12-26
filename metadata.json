@@ -1,0 +1,6 @@
+{
+  "name": "PriceLedger",
+  "description": "Free deals, clearance, and online sales directory with verified links to major retailers, FTC affiliate disclosure, SEO structured data, and an easy owner dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,327 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted administrator account ID marker.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "required": ["uid"]
+    },
+    "Deal": {
+      "title": "Deal",
+      "description": "A verified retail deal, clearance hub, or official sale listing.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 420
+        },
+        "merchantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "merchantName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Tech & Audio", "Computers", "Apparel & Shoes", "Beauty & Care", "Home & Tools", "Outdoors", "General Deals"]
+        },
+        "dealType": {
+          "type": "string",
+          "enum": ["Daily Deal", "Clearance", "Refurbished", "Seasonal Sale", "Member Offer"]
+        },
+        "discountLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "destinationUrl": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 500,
+          "pattern": "^https://[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}(/.*)?$"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "priceText": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "originalPriceText": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "commissionRateEstimate": {
+          "type": "number"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "lastVerified": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "summary",
+        "merchantId",
+        "merchantName",
+        "category",
+        "dealType",
+        "discountLabel",
+        "destinationUrl",
+        "featured",
+        "active",
+        "lastVerified",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AffiliateSetting": {
+      "title": "AffiliateSetting",
+      "description": "Public URL affiliate parameter configuration for a retailer (no secrets or PII).",
+      "type": "object",
+      "properties": {
+        "merchantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "merchantName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "networkName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "paramKey": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "tagValue": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "deeplinkPrefix": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "merchantId",
+        "merchantName",
+        "networkName",
+        "paramKey",
+        "tagValue",
+        "active",
+        "ownerId",
+        "updatedAt"
+      ]
+    },
+    "ClickEvent": {
+      "title": "ClickEvent",
+      "description": "Outbound retailer click record for verified signed-in shoppers (contains no PII).",
+      "type": "object",
+      "properties": {
+        "dealId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "merchantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Tech & Audio", "Computers", "Apparel & Shoes", "Beauty & Care", "Home & Tools", "Outdoors", "General Deals"]
+        },
+        "hasAffiliateTag": {
+          "type": "boolean"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["dealId", "merchantId", "category", "hasAffiliateTag", "userId", "createdAt"]
+    },
+    "CommissionLog": {
+      "title": "CommissionLog",
+      "description": "Confirmed affiliate network payout manually recorded by the site owner.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "networkName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "merchantName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "amount": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "EUR", "GBP", "ZAR", "CAD", "AUD"]
+        },
+        "period": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "networkName", "merchantName", "amount", "currency", "period", "ownerId", "createdAt"]
+    },
+    "SavedDeal": {
+      "title": "SavedDeal",
+      "description": "Bookmark reference for a signed-in user.",
+      "type": "object",
+      "properties": {
+        "dealId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["dealId", "ownerId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Read-only admin roster managed out-of-band."
+    },
+    "/deals/{dealId}": {
+      "schema": { "$ref": "#/entities/Deal" },
+      "description": "Publicly readable catalog of verified retail deals and clearance hubs; admin writable."
+    },
+    "/affiliateSettings/{merchantId}": {
+      "schema": { "$ref": "#/entities/AffiliateSetting" },
+      "description": "Publicly readable non-secret affiliate query tag parameters per merchant; admin writable."
+    },
+    "/clickEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/ClickEvent" },
+      "description": "Append-only outbound click analytics from verified users; admin or owner readable."
+    },
+    "/commissionLogs/{logId}": {
+      "schema": { "$ref": "#/entities/CommissionLog" },
+      "description": "Admin-only confirmed affiliate payout ledger."
+    },
+    "/users/{userId}/savedDeals/{dealId}": {
+      "schema": { "$ref": "#/entities/SavedDeal" },
+      "description": "User-private bookmarked deals."
+    }
+  }
+}
